@@ -1,23 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { House } from "lucide-react";
+import { EmptyPage } from "@/components/graduify/empty-page";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Inicio | Graduify" },
+      { name: "description", content: "Inicio de Graduify, la aplicación para negocios de fotografía y paquetes de graduación." },
+      { property: "og:title", content: "Inicio | Graduify" },
+      { property: "og:description", content: "Inicio de Graduify para negocios de fotografía y paquetes de graduación." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Page,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function Page() {
+  return <EmptyPage title="Inicio" icon={House} />;
 }

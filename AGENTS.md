@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep shared desktop and mobile navigation in AppShell around Outlet; all six sections have individual leaf routes so navigation and metadata stay consistent.
+- Keep empty-section presentation in EmptyPage and navigation definitions in one shared module; this prevents visual drift without adding application data.
+- Define all visual colors in src/styles.css as semantic OKLCH tokens; components use these tokens rather than literal colors.
