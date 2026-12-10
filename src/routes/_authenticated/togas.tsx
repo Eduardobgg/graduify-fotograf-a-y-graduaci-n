@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 import { EmptyPage } from "@/components/graduify/empty-page";
 
-export const Route = createFileRoute("/togas")({
+export const Route = createFileRoute("/_authenticated/togas")({
   head: () => ({
     meta: [
       { title: "Togas | Graduify" },

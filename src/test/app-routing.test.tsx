@@ -11,7 +11,7 @@ describe("App routing", () => {
     "matches the requested Graduify screen at %s",
     (path) => {
       const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-      expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+      expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path === "/" ? "/_authenticated/" : `/_authenticated${path}`);
     },
   );
   it("matches a page for / instead of falling back to not found", () => {

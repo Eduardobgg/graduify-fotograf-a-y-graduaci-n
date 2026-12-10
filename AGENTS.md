@@ -33,3 +33,8 @@ use the editor.
 - Keep shared desktop and mobile navigation in AppShell around Outlet; all six sections have individual leaf routes so navigation and metadata stay consistent.
 - Keep empty-section presentation in EmptyPage and navigation definitions in one shared module; this prevents visual drift without adding application data.
 - Define all visual colors in src/styles.css as semantic OKLCH tokens; components use these tokens rather than literal colors.
+
+- Keep all six application screens under the client-only _authenticated gate, with public auth and registro routes; browser-held sessions cannot be checked during SSR.
+- Use the lazy environment-configured client in src/lib/supabase.ts throughout app-owned authentication and reads; generated integration files remain untouched.
+- Use the existing perfiles policies and es_admin RPC as the database authority for roles; never trust user metadata for authorization or create replacement tables.
+- Subscribe to auth identity transitions once in the root; sign-out cancels and clears protected queries before clearing the session.

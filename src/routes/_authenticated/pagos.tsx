@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Wallet } from "lucide-react";
 import { EmptyPage } from "@/components/graduify/empty-page";
 
-export const Route = createFileRoute("/pagos")({
+export const Route = createFileRoute("/_authenticated/pagos")({
   head: () => ({
     meta: [
       { title: "Pagos | Graduify" },
