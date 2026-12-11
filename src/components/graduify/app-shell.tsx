@@ -6,13 +6,13 @@ import { toast } from "sonner";
 import { getSupabase } from "@/lib/supabase";
 import { isAdministrator } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { navigation } from "./navigation";
+import { navigation, adminOnlyPaths } from "./navigation";
 
 export function AppShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const { profile } = getRouteApi('/_authenticated').useRouteContext();
-  const items = navigation.filter((item) => item.path !== '/usuarios' || isAdministrator(profile.rol));
+  const items = navigation.filter((item) => !adminOnlyPaths.includes(item.path) || isAdministrator(profile.rol));
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   async function signOut() {
@@ -60,7 +60,7 @@ export function AppShell() {
         </header>
         <main><Outlet /></main>
       </div>
-      <nav aria-label="Navegación móvil" className={`mobile-nav fixed inset-x-0 bottom-0 z-20 grid ${items.length === 6 ? 'grid-cols-6' : 'grid-cols-5'} border-t md:hidden`}>
+      <nav aria-label="Navegación móvil" className="mobile-nav fixed inset-x-0 bottom-0 z-20 grid border-t md:hidden" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map((item) => <Button asChild variant="ghost" className="mobile-nav-item" key={item.path}><Link to={item.path} data-active={current?.path === item.path} aria-current={current?.path === item.path ? "page" : undefined}><item.icon aria-hidden="true" /><span>{item.title}</span></Link></Button>)}
       </nav>
     </div>

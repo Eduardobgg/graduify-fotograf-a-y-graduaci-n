@@ -17,6 +17,7 @@ import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
 import { Route as AuthenticatedPagosRouteImport } from './routes/_authenticated/pagos'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
+import { Route as AuthenticatedServiciosRouteImport } from './routes/_authenticated/servicios'
 import { Route as AuthenticatedTogasRouteImport } from './routes/_authenticated/togas'
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
 import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos_.$groupId'
@@ -60,6 +61,11 @@ const AuthenticatedPedidosRoute = AuthenticatedPedidosRouteImport.update({
   path: '/pedidos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedServiciosRoute = AuthenticatedServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTogasRoute = AuthenticatedTogasRouteImport.update({
   id: '/togas',
   path: '/togas',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/grupos': typeof AuthenticatedGruposRoute
   '/pagos': typeof AuthenticatedPagosRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
+  '/servicios': typeof AuthenticatedServiciosRoute
   '/togas': typeof AuthenticatedTogasRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/grupos': typeof AuthenticatedGruposRoute
   '/pagos': typeof AuthenticatedPagosRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
+  '/servicios': typeof AuthenticatedServiciosRoute
   '/togas': typeof AuthenticatedTogasRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/': typeof AuthenticatedIndexRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
   '/_authenticated/pagos': typeof AuthenticatedPagosRoute
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
+  '/_authenticated/servicios': typeof AuthenticatedServiciosRoute
   '/_authenticated/togas': typeof AuthenticatedTogasRoute
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/grupos'
     | '/pagos'
     | '/pedidos'
+    | '/servicios'
     | '/togas'
     | '/usuarios'
     | '/grupos/$groupId'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/grupos'
     | '/pagos'
     | '/pedidos'
+    | '/servicios'
     | '/togas'
     | '/usuarios'
     | '/'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/_authenticated/grupos'
     | '/_authenticated/pagos'
     | '/_authenticated/pedidos'
+    | '/_authenticated/servicios'
     | '/_authenticated/togas'
     | '/_authenticated/usuarios'
     | '/_authenticated/'
@@ -219,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPedidosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/servicios': {
+      id: '/_authenticated/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof AuthenticatedServiciosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/togas': {
       id: '/_authenticated/togas'
       path: '/togas'
@@ -248,6 +267,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
   AuthenticatedPagosRoute: typeof AuthenticatedPagosRoute
   AuthenticatedPedidosRoute: typeof AuthenticatedPedidosRoute
+  AuthenticatedServiciosRoute: typeof AuthenticatedServiciosRoute
   AuthenticatedTogasRoute: typeof AuthenticatedTogasRoute
   AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
@@ -259,6 +279,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
   AuthenticatedPagosRoute: AuthenticatedPagosRoute,
   AuthenticatedPedidosRoute: AuthenticatedPedidosRoute,
+  AuthenticatedServiciosRoute: AuthenticatedServiciosRoute,
   AuthenticatedTogasRoute: AuthenticatedTogasRoute,
   AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
