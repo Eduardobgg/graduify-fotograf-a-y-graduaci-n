@@ -1,0 +1,169 @@
+{
+  "name": "Graduify - Recordatorios",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "f712888b-74d7-412a-98d5-f29deeb414fe",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "vista_pagos_pendientes",
+        "returnAll": true,
+        "filterType": "none"
+      },
+      "id": "f0b57376-5bde-4c08-b33e-8daac670b5ea",
+      "name": "Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "2kIQXZMv5wKVY2hj",
+          "name": "Supabase Graduify"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "vista_sesiones_proximas",
+        "returnAll": true,
+        "filterType": "none"
+      },
+      "id": "637f496e-552b-43e9-950c-76da01373abb",
+      "name": "Supabase1",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "2kIQXZMv5wKVY2hj",
+          "name": "Supabase Graduify"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const tieneGrupo = (r) => r && r.grupo !== undefined && r.grupo !== null && String(r.grupo).trim() !== '';\n\nconst pagos = $('Supabase').all().map((i) => i.json).filter(tieneGrupo);\nconst sesiones = $('Supabase1').all().map((i) => i.json).filter(tieneGrupo);\n\nconst lineas = [];\nlineas.push('Recordatorio diario de Graduify');\nlineas.push('');\nlineas.push('Pagos pendientes:');\nif (pagos.length === 0) {\n  lineas.push('No hay pagos pendientes.');\n} else {\n  for (const p of pagos) {\n    lineas.push('- ' + p.grupo + ': debe $' + p.saldo);\n  }\n}\nlineas.push('');\nlineas.push('Sesiones de los próximos dos días:');\nif (sesiones.length === 0) {\n  lineas.push('No hay sesiones programadas.');\n} else {\n  for (const s of sesiones) {\n    lineas.push('- ' + s.grupo + ' el ' + s.fecha + ' a las ' + s.hora + ' con ' + s.fotografo);\n  }\n}\n\nconst texto = lineas.join('\\n');\nreturn [{ json: { mensaje: texto } }];"
+      },
+      "id": "94235db0-0093-43d9-a7cc-ee1f36f97391",
+      "name": "Armar mensaje",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "TU_CHAT_ID",
+        "text": "={{ $json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "4d458446-9c3d-422e-ad3f-b1afdf00c5e0",
+      "name": "Send Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        0
+      ],
+      "webhookId": "4aa14b59-40f0-4e69-a51d-bec42105f67c",
+      "credentials": {
+        "telegramApi": {
+          "id": "rw0gYU5GDHqBYVkO",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase": {
+      "main": [
+        [
+          {
+            "node": "Supabase1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase1": {
+      "main": [
+        [
+          {
+            "node": "Armar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar mensaje": {
+      "main": [
+        [
+          {
+            "node": "Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "America/Mexico_City"
+  },
+  "versionId": "8b97cb36-d456-4390-b8f9-04c3163bdbad",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "064868c78a0cabdd55a79872197039339f256101e28af653405d5874de0b7cef"
+  },
+  "nodeGroups": [],
+  "id": "iQ7VuFUod0eRDJFK",
+  "tags": []
+}
