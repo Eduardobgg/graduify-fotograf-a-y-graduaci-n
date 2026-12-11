@@ -25,7 +25,7 @@ export function AppShell() {
   }
   const roleLabel = profile.rol === 'administrador' ? 'Administrador' : 'Vendedor';
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const current = navigation.find((item) => item.path === pathname);
+  const current = navigation.find((item) => item.path === pathname || (item.path === '/grupos' && pathname.startsWith('/grupos/')));
   return (
     <div className="flex min-h-svh w-full">
       <aside className={`app-sidebar sticky top-0 hidden h-svh shrink-0 flex-col md:flex ${collapsed ? "is-collapsed" : ""}`}>
@@ -38,7 +38,7 @@ export function AppShell() {
           {!collapsed && <p className="sidebar-label mb-4 px-4">PRINCIPAL</p>}
           <div className="flex flex-col gap-2">
             {items.map((item) => <Button asChild variant="ghost" className="app-nav" key={item.path}>
-              <Link to={item.path} data-active={pathname === item.path} aria-current={pathname === item.path ? "page" : undefined} title={collapsed ? item.title : undefined} aria-label={item.title}>
+                <Link to={item.path} data-active={current?.path === item.path} aria-current={current?.path === item.path ? "page" : undefined} title={collapsed ? item.title : undefined} aria-label={item.title}>
                 <item.icon aria-hidden="true" />{!collapsed && <span>{item.title}</span>}
               </Link>
             </Button>)}
@@ -61,7 +61,7 @@ export function AppShell() {
         <main><Outlet /></main>
       </div>
       <nav aria-label="Navegación móvil" className={`mobile-nav fixed inset-x-0 bottom-0 z-20 grid ${items.length === 6 ? 'grid-cols-6' : 'grid-cols-5'} border-t md:hidden`}>
-        {items.map((item) => <Button asChild variant="ghost" className="mobile-nav-item" key={item.path}><Link to={item.path} data-active={pathname === item.path} aria-current={pathname === item.path ? "page" : undefined}><item.icon aria-hidden="true" /><span>{item.title}</span></Link></Button>)}
+        {items.map((item) => <Button asChild variant="ghost" className="mobile-nav-item" key={item.path}><Link to={item.path} data-active={current?.path === item.path} aria-current={current?.path === item.path ? "page" : undefined}><item.icon aria-hidden="true" /><span>{item.title}</span></Link></Button>)}
       </nav>
     </div>
   );

@@ -14,10 +14,12 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated/agenda'
+import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
 import { Route as AuthenticatedPagosRouteImport } from './routes/_authenticated/pagos'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
 import { Route as AuthenticatedTogasRouteImport } from './routes/_authenticated/togas'
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
+import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos_.$groupId'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -43,6 +45,11 @@ const AuthenticatedAgendaRoute = AuthenticatedAgendaRouteImport.update({
   path: '/agenda',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGruposRoute = AuthenticatedGruposRouteImport.update({
+  id: '/grupos',
+  path: '/grupos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPagosRoute = AuthenticatedPagosRouteImport.update({
   id: '/pagos',
   path: '/pagos',
@@ -63,26 +70,36 @@ const AuthenticatedUsuariosRoute = AuthenticatedUsuariosRouteImport.update({
   path: '/usuarios',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGruposGroupIdRoute =
+  AuthenticatedGruposGroupIdRouteImport.update({
+    id: '/grupos_/$groupId',
+    path: '/grupos/$groupId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/registro': typeof RegistroRoute
   '/agenda': typeof AuthenticatedAgendaRoute
+  '/grupos': typeof AuthenticatedGruposRoute
   '/pagos': typeof AuthenticatedPagosRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/togas': typeof AuthenticatedTogasRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
+  '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/registro': typeof RegistroRoute
   '/agenda': typeof AuthenticatedAgendaRoute
+  '/grupos': typeof AuthenticatedGruposRoute
   '/pagos': typeof AuthenticatedPagosRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/togas': typeof AuthenticatedTogasRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/': typeof AuthenticatedIndexRoute
+  '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -90,11 +107,13 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/registro': typeof RegistroRoute
   '/_authenticated/agenda': typeof AuthenticatedAgendaRoute
+  '/_authenticated/grupos': typeof AuthenticatedGruposRoute
   '/_authenticated/pagos': typeof AuthenticatedPagosRoute
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
   '/_authenticated/togas': typeof AuthenticatedTogasRoute
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/grupos_/$groupId': typeof AuthenticatedGruposGroupIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,31 +122,37 @@ export interface FileRouteTypes {
     | '/auth'
     | '/registro'
     | '/agenda'
+    | '/grupos'
     | '/pagos'
     | '/pedidos'
     | '/togas'
     | '/usuarios'
+    | '/grupos/$groupId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
     | '/registro'
     | '/agenda'
+    | '/grupos'
     | '/pagos'
     | '/pedidos'
     | '/togas'
     | '/usuarios'
     | '/'
+    | '/grupos/$groupId'
   id:
     | '__root__'
     | '/_authenticated'
     | '/auth'
     | '/registro'
     | '/_authenticated/agenda'
+    | '/_authenticated/grupos'
     | '/_authenticated/pagos'
     | '/_authenticated/pedidos'
     | '/_authenticated/togas'
     | '/_authenticated/usuarios'
     | '/_authenticated/'
+    | '/_authenticated/grupos_/$groupId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -173,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAgendaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grupos': {
+      id: '/_authenticated/grupos'
+      path: '/grupos'
+      fullPath: '/grupos'
+      preLoaderRoute: typeof AuthenticatedGruposRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/pagos': {
       id: '/_authenticated/pagos'
       path: '/pagos'
@@ -201,25 +233,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsuariosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grupos_/$groupId': {
+      id: '/_authenticated/grupos_/$groupId'
+      path: '/grupos/$groupId'
+      fullPath: '/grupos/$groupId'
+      preLoaderRoute: typeof AuthenticatedGruposGroupIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAgendaRoute: typeof AuthenticatedAgendaRoute
+  AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
   AuthenticatedPagosRoute: typeof AuthenticatedPagosRoute
   AuthenticatedPedidosRoute: typeof AuthenticatedPedidosRoute
   AuthenticatedTogasRoute: typeof AuthenticatedTogasRoute
   AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedGruposGroupIdRoute: typeof AuthenticatedGruposGroupIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAgendaRoute: AuthenticatedAgendaRoute,
+  AuthenticatedGruposRoute: AuthenticatedGruposRoute,
   AuthenticatedPagosRoute: AuthenticatedPagosRoute,
   AuthenticatedPedidosRoute: AuthenticatedPedidosRoute,
   AuthenticatedTogasRoute: AuthenticatedTogasRoute,
   AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedGruposGroupIdRoute: AuthenticatedGruposGroupIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -38,3 +38,7 @@ use the editor.
 - Use the lazy environment-configured client in src/lib/supabase.ts throughout app-owned authentication and reads; generated integration files remain untouched.
 - Use the existing perfiles policies and es_admin RPC as the database authority for roles; never trust user metadata for authorization or create replacement tables.
 - Subscribe to auth identity transitions once in the root; sign-out cancels and clears protected queries before clearing the session.
+- Keep group and payment operations in authenticated server functions with a bearer attacher that reuses the existing browser client; this preserves session behavior and database RLS.
+- Define module-specific database types outside generated integration files; existing schema can be used without altering generated files or database definitions.
+- Share one paginated Query-backed group dataset across lists and details, invalidate it after writes, and obtain balances from saldo_grupo; this keeps indicators consistent with the database.
+- Keep /pedidos as a redirect to /grupos and use a separate unnested group-detail leaf; this preserves old links without nesting detail content inside the list.

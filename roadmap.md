@@ -7,3 +7,6 @@
 - [x] Listar perfiles y cambiar roles solo como administrador.
 - [x] Verificar redirecciones sin sesión, rechazo real de credenciales incorrectas, permisos existentes y presentación en celular y computadora.
 - [ ] Verificar registro confirmado, sesión real, cierre de sesión y cambio de roles con cuentas reales: bloqueado porque el Supabase externo no permite generar una sesión de prueba autorizada.
+- [ ] Construir Grupos, creación de escuelas y grupos y ficha con cambio de estado.
+- [ ] Construir registro de pagos e indicadores con saldo_grupo, sin cambios de esquema.
+- [ ] Construir Pagos con saldos ordenados y comprobar reglas, navegación y presentación.

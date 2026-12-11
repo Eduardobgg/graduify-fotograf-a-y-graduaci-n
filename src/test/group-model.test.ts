@@ -1,0 +1,24 @@
+import { describe, expect, it, vi } from 'vitest';
+import { groupStates, paymentTypes, groupPayload, paymentPayload, quotedTotal, paymentTotal, recentPayments, pendingGroups, collectionStats, paymentProgress, needsAdvanceNotice, localToday, money, type GroupSummary, type Payment, type Quote } from '@/lib/group-model';
+import { unwrap } from '@/lib/group-queries';
+const payment = (overrides: Partial<Payment> = {}): Payment => ({ id: 'p', grupo_id: 'g', monto: 500, fecha: '2026-12-11', tipo: 'abono', nota: null, creado_en: '2026-12-11T10:00:00Z', ...overrides });
+const group = (overrides: Partial<GroupSummary> = {}): GroupSummary => ({ id: 'g', escuela_id: 's', nombre: '6 A', num_alumnos: 30, fecha_evento: null, estado: 'prospecto', creado_en: '', escuela: null, total: 1000, pagado: 500, saldo: 500, pagos: [payment()], ...overrides });
+const quote = (total: number, estado: string): Quote => ({ id: 'q', grupo_id: 'g', total, estado, creada_en: '' });
+describe('Reglas de grupos y pagos', () => {
+  it('admite exactamente los cinco estados solicitados', () => { expect(groupStates).toEqual(['prospecto','cotizado','confirmado','entregado','cancelado']); });
+  it('crea los grupos como prospecto', () => { expect(groupPayload({ escuela_id: 's', nombre: '6 A', num_alumnos: 30, fecha_evento: '' }).estado).toBe('prospecto'); });
+  it('admite los tres tipos de pago solicitados', () => { expect(paymentTypes).toEqual(['anticipo','abono','liquidacion']); });
+  it('nunca envía perfil_id al registrar un pago', () => { expect(paymentPayload({ grupo_id: 'g', monto: 200, fecha: '2026-12-11', tipo: 'anticipo', nota: '' })).toEqual({ grupo_id: 'g', monto: 200, fecha: '2026-12-11', tipo: 'anticipo', nota: null }); });
+  it('usa el máximo aceptado para coincidir con saldo_grupo existente', () => { expect(quotedTotal([quote(1000,'aceptada'),quote(1500,'aceptada'),quote(9000,'rechazada'),quote(8000,'enviada')])).toBe(1500); });
+  it('suma todos los pagos del grupo', () => { expect(paymentTotal([payment({ monto: 200 }),payment({ monto: 700 })])).toBe(900); });
+  it('ordena pagos del más reciente al más antiguo', () => { expect(recentPayments([payment({ id: 'a', fecha: '2026-12-10' }),payment({ id: 'b', fecha: '2026-12-11' })]).map(p => p.id)).toEqual(['b','a']); });
+  it('solo incluye saldos positivos, de mayor a menor', () => { expect(pendingGroups([group({ id:'a',saldo:100 }),group({ id:'b',saldo:800 }),group({ id:'c',saldo:0 }),group({ id:'d',saldo:-10 })]).map(g => g.id)).toEqual(['b','a']); });
+  it('suma el total por cobrar', () => { expect(collectionStats([group({ saldo: 500 }),group({ saldo: 200 }),group({ saldo: 0 })]).total).toBe(700); });
+  it('cuenta los grupos con saldo', () => { expect(collectionStats([group({ saldo: 500 }),group({ saldo: 0 })]).count).toBe(1); });
+  it('cuenta grupos pendientes sin pagos de tipo anticipo', () => { expect(collectionStats([group({ pagos: [] }),group({ pagos: [payment()] }),group({ pagos: [payment({tipo:'anticipo'})] }),group({ saldo:0,pagos:[] })]).withoutAdvance).toBe(2); });
+  it('muestra aviso únicamente cuando no hay ningún pago', () => { expect(needsAdvanceNotice([])).toBe(true); expect(needsAdvanceNotice([payment()])).toBe(false); });
+  it('calcula porcentaje pagado', () => { expect(paymentProgress(2000,500)).toBe(25); expect(paymentProgress(0,0)).toBe(0); expect(paymentProgress(100,150)).toBe(100); });
+  it('usa hoy local como fecha predeterminada', () => { vi.useFakeTimers(); vi.setSystemTime(new Date(2026,11,11,23,45)); expect(localToday()).toBe('2026-12-11'); vi.useRealTimers(); });
+  it('da formato de pesos con separador de miles y dos decimales', () => { expect(money(21840)).toBe('$21,840.00'); });
+  it('conserva el mensaje devuelto por la base de datos', () => { expect(() => unwrap({ data:null, error:'El monto debe ser mayor a cero.' })).toThrow('El monto debe ser mayor a cero.'); });
+});
