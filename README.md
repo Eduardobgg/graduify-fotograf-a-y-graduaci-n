@@ -247,17 +247,6 @@ El archivo `src/integrations/supabase/client.ts` contiene la URL del proyecto y 
 
 El registro de cuentas está abierto y quien se da de alta recibe el rol de vendedor de forma automática. En un sistema en producción el alta la haría el administrador. Se deja así porque el alcance de esta entrega es un prototipo funcional.
 
-## Equipo
-
-El proyecto arrancó con tres integrantes. Sergio se incorporó en la última etapa y tomó un bloque de trabajo que podía avanzar en paralelo.
-
-| Integrante | Responsabilidad |
-| --- | --- |
-| **Eduardo** | Responsable técnico. Diseño e implementación de la base de datos con sus reglas de negocio, desarrollo de los módulos de la aplicación, integración con Supabase y administración del repositorio. Cinco entrevistas del estudio. |
-| **Mauricio** | Analista de investigación y documentador. Diseño del cuestionario, análisis de resultados, gráficas, expediente del estudio de mercado y documento del proyecto. Cinco entrevistas del estudio. |
-| **Joshua Hurtado Aponte** | Analista y modelador. Documento de requerimientos con su trazabilidad y clasificación por etapas, los cinco diagramas UML, arquitectura lógica, verificación de coherencia entre modelo, base de datos y código, y pruebas de interfaz. Cinco entrevistas del estudio. |
-| **Sergio Abelardo Bello Valenzo** | Automatización, pruebas y entrega. Flujo de recordatorios, manejo seguro de credenciales, plan y ejecución de pruebas, revisión de seguridad del repositorio y video demostrativo. Cinco entrevistas del estudio. |
-
 ## Documentación
 
 - **Documentación del proyecto**, con el plan, la descripción detallada del software, los recursos y los cinco diagramas UML.
