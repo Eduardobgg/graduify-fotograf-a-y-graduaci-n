@@ -5,6 +5,17 @@ Sistema web para negocios de fotografía y paquetes de graduación. Concentra en
 Proyecto final de la asignatura **Administración de Empresas de Software**.
 
 ---
+## Equipo
+
+El proyecto arrancó con tres integrantes. Sergio se incorporó en la última etapa y tomó un bloque de trabajo que podía avanzar en paralelo.
+
+| Integrante | Responsabilidad |
+| --- | --- |
+| **Eduardo Biali Garcia Gomez** | Responsable técnico. Diseño e implementación de la base de datos con sus reglas de negocio, desarrollo de los módulos de la aplicación, integración con Supabase y administración del repositorio. Cinco entrevistas del estudio. |
+| **Mauricio Flores Muñoz** | Analista de investigación y documentador. Diseño del cuestionario, análisis de resultados, gráficas, expediente del estudio de mercado y documento del proyecto. Cinco entrevistas del estudio. |
+| **Joshua Hurtado Aponte** | Analista y modelador. Documento de requerimientos con su trazabilidad y clasificación por etapas, los cinco diagramas UML, arquitectura lógica, verificación de coherencia entre modelo, base de datos y código, y pruebas de interfaz. Cinco entrevistas del estudio. |
+| **Sergio Abelardo Bello Valenzo** | Automatización, pruebas y entrega. Flujo de recordatorios, manejo seguro de credenciales, plan y ejecución de pruebas, revisión de seguridad del repositorio y video demostrativo. Cinco entrevistas del estudio. |
+---
 
 ## Índice
 
